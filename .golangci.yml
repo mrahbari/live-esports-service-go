@@ -1,0 +1,39 @@
+run:
+  timeout: 5m
+  go: "1.23"
+
+linters:
+  enable:
+    - errcheck        # check errors are handled
+    - gosimple        # simplifications
+    - govet           # vet checks
+    - staticcheck     # comprehensive static analysis
+    - unused          # unused code
+    - bodyclose       # HTTP response body must be closed
+    - noctx           # HTTP requests must use context
+    - sqlclosecheck   # DB rows must be closed
+    - exhaustive      # exhaustive switch on enums
+    - gocritic        # opinionated but useful
+    - misspell        # spelling in comments/strings
+    - unparam         # unused function parameters
+    - revive          # replacement for golint
+
+linters-settings:
+  errcheck:
+    check-type-assertions: true
+  govet:
+    enable-all: true
+  staticcheck:
+    checks: ["all"]
+  revive:
+    rules:
+      - name: exported
+      - name: var-naming
+      - name: error-return
+
+issues:
+  exclude-rules:
+    - path: "_test.go"
+      linters:
+        - errcheck
+        - unparam

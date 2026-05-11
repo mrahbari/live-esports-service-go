@@ -1,0 +1,44 @@
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: deployments/Dockerfile
+    image: live-esports-go:local
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: ${POSTGRES_DB:-esports}
+      DB_USER: ${POSTGRES_USER:-esports}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:-esports}
+      ABIOS_API_KEY: ${ABIOS_API_KEY:-}
+      ABIOS_MOCK_ENABLED: ${ABIOS_MOCK_ENABLED:-false}
+      SERVER_PORT: 8080
+      POLLING_ENABLED: ${POLLING_ENABLED:-true}
+      APP_POLLING_LIVE_INTERVAL_MS: ${APP_POLLING_LIVE_INTERVAL_MS:-3000ms}
+      APP_POLLING_UPCOMING_INTERVAL_MS: ${APP_POLLING_UPCOMING_INTERVAL_MS:-15000ms}
+      MIGRATIONS_DIR: /app/migrations
+      LOG_UPSTREAM_PAYLOAD: ${LOG_UPSTREAM_PAYLOAD:-false}
+
+  postgres:
+    image: postgres:16-alpine
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-esports}
+      POSTGRES_USER: ${POSTGRES_USER:-esports}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-esports}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-esports} -d ${POSTGRES_DB:-esports}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  postgres_data:

@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: live-esports-go-config
+data:
+  DB_HOST: "postgres-svc"
+  DB_PORT: "5432"
+  DB_NAME: "esports"
+  DB_USER: "esports"
+  SERVER_PORT: "8080"
+  POLLING_ENABLED: "true"
+  APP_POLLING_LIVE_INTERVAL_MS: "3000"
+  APP_POLLING_UPCOMING_INTERVAL_MS: "15000"
+  MIGRATIONS_DIR: "/app/migrations"
+  INGESTION_WINDOW_DAYS: "25"
+  LOG_UPSTREAM_PAYLOAD: "false"

@@ -1,0 +1,186 @@
+{
+	"info": {
+		"_postman_id": "7a3e5c1d-8b2a-4c3e-9d1f-2e3b4a5c6d7e",
+		"name": "Live Esports Service API",
+		"description": "API collection for the Live Esports Polling Service.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Series",
+			"item": [
+				{
+					"name": "Live Series",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/v2/series/live",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"v2",
+								"series",
+								"live"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Upcoming Series",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/v2/series/upcoming",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"v2",
+								"series",
+								"upcoming"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Teams",
+			"item": [
+				{
+					"name": "Live Teams",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/v2/teams/live",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"v2",
+								"teams",
+								"live"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Players",
+			"item": [
+				{
+					"name": "Live Players",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/v2/players/live",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"v2",
+								"players",
+								"live"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Health",
+			"item": [
+				{
+					"name": "Liveness Probe",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/healthz/live",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"healthz",
+								"live"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Readiness Probe",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/healthz/ready",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"healthz",
+								"ready"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Metrics",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/metrics",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"metrics"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8080",
+			"type": "string"
+		}
+	]
+}
