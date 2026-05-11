@@ -32,7 +32,7 @@ docker compose -f deployments/docker-compose.yml up --build
 
 ### API Documentation & Testing
 
-- **Postman Collection:** A Postman collection is available at `docs/postman/collection.json`. Import it into Postman to test all endpoints.
+- **Postman Collection:** A Postman collection is available at `postman/collection.json`. Import it into Postman to test all endpoints.
 
 ### Stop
 
